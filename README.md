@@ -165,6 +165,18 @@ The same guidance is available as two [Agent Skills](https://agentskills.io):
   npx skills add cloudgpu-app/cloudgpu-mcp
   ```
 
+## Google Antigravity
+
+Install the plugin from its public Git repository and inspect the installed components:
+
+```bash
+agy plugin install https://github.com/cloudgpu-app/cloudgpu-mcp
+agy plugin list --json
+```
+
+To check the connection without a CloudGPU account, ask Antigravity to call
+`get_agent_readiness`. GPU rentals require a connected account and an approved quote.
+
 ## Tools
 
 | Tool | What it does |
