@@ -1,0 +1,30 @@
+{
+  "source": "cloudgpu",
+  "name": "CloudGPU",
+  "name_en": "CloudGPU",
+  "name_zh": "CloudGPU",
+  "description": "Compare GPU offers, check billing terms, and view your connected CloudGPU instances.",
+  "description_en": "Compare GPU offers, check billing terms, and view your connected CloudGPU instances.",
+  "description_zh": "查询云 GPU 报价、最低计费时长与磁盘费用，查看已连接账户的实例。",
+  "version": "1.0.0",
+  "minWorkbuddyVersion": "4.24.0",
+  "auth_mode": "server-side",
+  "type": "mcp",
+  "examples_zh": [
+    "查 RTX 4090 的可用报价。跑 20 分钟，按当前计费规则要付多少？",
+    "列出我在 CloudGPU 的实例和当前状态。"
+  ],
+  "examples_en": [
+    "Compare RTX 4090 offers for a 20-minute job, including the minimum charge.",
+    "Show my CloudGPU instances and their current status."
+  ],
+  "server_auth": {
+    "auth_type": "mcp_oauth",
+    "data": {
+      "mcp_oauth": {
+        "server_url": "https://cloudgpu.app/mcp",
+        "scopes": "mcp:read"
+      }
+    }
+  }
+}

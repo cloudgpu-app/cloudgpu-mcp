@@ -1,0 +1,27 @@
+# Install CloudGPU in your agent
+
+[Download the client files](https://github.com/cloudgpu-app/cloudgpu-mcp/releases/tag/agent-client-downloads-1) · [CloudGPU MCP documentation](https://cloudgpu.app/docs/mcp)
+
+| Client | Install |
+| --- | --- |
+| Claude Desktop on macOS and Windows | Download **cloudgpu-claude-desktop.mcpb**, open it with Claude Desktop and review the install dialog. The bundle includes the MCP server and its JavaScript dependencies. Desktop extension policy may require admin approval. |
+| Codex desktop | Import the [desktop plugin ZIP](https://github.com/cloudgpu-app/cloudgpu-mcp/releases/download/agent-desktop-2026.11.29/cloudgpu-desktop-plugin.zip) on clients offering plugin uploads, or add the marketplace URL `https://github.com/cloudgpu-app/cloudgpu-mcp` in Plugins. |
+| Codex CLI | `codex mcp add cloudgpu -- npx -y cloudgpu-mcp@0.16.9` |
+| Claude Code | `claude mcp add cloudgpu -- npx -y cloudgpu-mcp@0.16.9` |
+| Cursor desktop / Cursor CLI, Cline, Windsurf, Qoder IDE | In **cloudgpu-agent-configs.zip**, use your OS folder's **stdio.json** in the client's MCP settings. |
+| GitHub Copilot in VS Code | Merge **vscode.json** into the project's `.vscode/mcp.json`. |
+| GitHub Copilot CLI | Merge **copilot-cli.json** into `~/.copilot/mcp-config.json`. Review tool permissions in the client. |
+| OpenCode desktop / CLI | Merge **opencode.json** into the OpenCode configuration. |
+| goose desktop / CLI | Merge the **cloudgpu** entry in **goose.yaml** into your goose extensions. The JSON syntax in this file is valid YAML. |
+| Zed | Merge **zed.json** into your settings. |
+| Gemini CLI | `gemini extensions install https://github.com/cloudgpu-app/cloudgpu-mcp` |
+| Antigravity | `agy plugin install https://github.com/cloudgpu-app/cloudgpu-mcp` |
+| Kiro IDE / CLI | [Add to Kiro IDE](https://github.com/cloudgpu-app/cloudgpu-mcp#kiro-ide). CLI: `kiro-cli mcp add --name cloudgpu --command npx --args '["-y","cloudgpu-mcp@0.16.9"]'`. |
+| Qoder CLI | `qoder mcp add cloudgpu -- npx -y cloudgpu-mcp@0.16.9` |
+| WorkBuddy | **cloudgpu-workbuddy.zip** is the publisher connector package for marketplace review. Desktop installation from the public marketplace requires a published connector. On clients offering custom HTTP MCP with OAuth, enter `https://cloudgpu.app/mcp` and sign in. |
+
+For configuration files, copy only the CloudGPU entry into the corresponding section of your existing settings. Local npx launchers need Node.js and npm. The CLI commands above use a POSIX shell. For Windows stdio clients the archive includes a cmd.exe launcher. Client policy and client version can affect local extensions and OAuth.
+
+For the standalone CloudGPU CLI, [download the npm package](https://registry.npmjs.org/cloudgpu-mcp/-/cloudgpu-mcp-0.16.9.tgz) and run `npm install -g ./cloudgpu-mcp-0.16.9.tgz`, or install directly with `npm install -g cloudgpu-mcp@0.16.9`. Run `cloudgpu --help` to check installation.
+
+For local MCP, ask the client to call `get_agent_readiness` and show the result. This first check requires no API key or rental. Use the user's browser to authorize account access when needed. A rental requires an approved billing quote. Direct installation and public marketplace review proceed separately.
