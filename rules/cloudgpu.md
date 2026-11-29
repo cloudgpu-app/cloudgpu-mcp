@@ -1,3 +1,8 @@
+---
+trigger: model_decision
+description: Use when quoting, renting, or releasing a GPU through the CloudGPU MCP tools.
+---
+
 # CloudGPU rules for AI assistants
 
 Use these rules whenever you rent or use a GPU on CloudGPU (cloudgpu.app) through the `cloudgpu` MCP tools.

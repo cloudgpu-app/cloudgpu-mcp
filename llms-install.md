@@ -15,17 +15,14 @@ provided securely through `CLOUDGPU_API_KEY`. Never print it.
 
 ## 2. Add the server to the MCP settings
 
-Add this to the MCP settings file (for Cline: `cline_mcp_settings.json`), with a securely configured existing key in `CLOUDGPU_API_KEY` if available (omit the env block for anonymous discovery or connect-link authorization):
+In Cline, open MCP Servers → Configure MCP Servers and add the `cloudgpu` entry below to `cline_mcp_settings.json`. This configuration supports anonymous discovery and browser-based account approval.
 
 ```json
 {
   "mcpServers": {
     "cloudgpu": {
       "command": "npx",
-      "args": ["-y", "cloudgpu-mcp"],
-      "env": {
-        "CLOUDGPU_API_KEY": "<YOUR_API_KEY>"
-      }
+      "args": ["-y", "cloudgpu-mcp"]
     }
   }
 }
@@ -35,9 +32,9 @@ Optional safety caps (add to `env`): `CLOUDGPU_MAX_SPEND_USD` (highest budget th
 
 ## 3. Check that it works (this rents nothing)
 
-Ask the agent: "List the GPUs available, then estimate the cost for a 24 GB GPU for one hour. Do not create anything."
+**Before connecting an account**, ask “Call `get_agent_readiness`, then call `list_regional_offers` with a limit of 2. Summarize the current observations.” Check that both calls complete. Readiness reports `read_only: true`. Regional offers may return an empty list depending on inventory.
 
-You should see `list_gpus` and `estimate_cost` tool calls and a quote. If you see an authentication error, the key is wrong or missing.
+**After account authorization**, ask “Use `list_gpus` to find an available GPU with 24 GB of VRAM, then use `estimate_cost` to quote one hour. Stop after the quote.” If either tool returns `401 missing_api_key`, complete the browser approval in step 1 or configure an existing key before retrying.
 
 ## 4. Rules for using it
 
