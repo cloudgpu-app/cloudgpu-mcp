@@ -1,0 +1,10 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "cloudgpu",
+  "displayName": "CloudGPU",
+  "version": "1.0.0",
+  "description": "Compare GPU costs and run jobs within a budget you approve.",
+  "logo": "assets/icon.svg",
+  "homepage": "https://cloudgpu.app/docs/mcp?utm_source=antigravity&utm_medium=referral&utm_campaign=agent_connect&utm_content=plugin",
+  "suggestedPrompts": ["Use get_agent_readiness to show which GPU tasks CloudGPU supports."]
+}
