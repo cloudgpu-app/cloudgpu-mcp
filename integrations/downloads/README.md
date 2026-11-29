@@ -12,13 +12,16 @@
 | GitHub Copilot in VS Code | Merge **vscode.json** into the project's `.vscode/mcp.json`. |
 | GitHub Copilot CLI | Merge **copilot-cli.json** into `~/.copilot/mcp-config.json`. Review tool permissions in the client. |
 | OpenCode desktop / CLI | Merge **opencode.json** into the OpenCode configuration. |
-| goose desktop / CLI | Merge the **cloudgpu** entry in **goose.yaml** into your goose extensions. The JSON syntax in this file is valid YAML. |
+| goose desktop / CLI | [Open the goose desktop installer](https://goose-docs.ai/extension?cmd=npx&arg=-y&arg=cloudgpu-mcp%400.16.9&id=cloudgpu&name=CloudGPU&description=Compare%20GPU%20offers). For manual configuration, merge the **cloudgpu** entry in **goose.yaml** into your goose extensions. The JSON syntax in this file is valid YAML. |
 | Zed | Merge **zed.json** into your settings. |
 | Gemini CLI | `gemini extensions install https://github.com/cloudgpu-app/cloudgpu-mcp` |
 | Antigravity | `agy plugin install https://github.com/cloudgpu-app/cloudgpu-mcp` |
 | Kiro IDE / CLI | [Add to Kiro IDE](https://github.com/cloudgpu-app/cloudgpu-mcp#kiro-ide). CLI: `kiro-cli mcp add --name cloudgpu --command npx --args '["-y","cloudgpu-mcp@0.16.9"]'`. |
 | Qoder CLI | `qoder mcp add cloudgpu -- npx -y cloudgpu-mcp@0.16.9` |
-| WorkBuddy | **cloudgpu-workbuddy.zip** is the publisher connector package for marketplace review. Desktop installation from the public marketplace requires a published connector. On clients offering custom HTTP MCP with OAuth, enter `https://cloudgpu.app/mcp` and sign in. |
+| Kilo Code CLI / IDE | In **cloudgpu-agent-configs.zip**, merge the **mcp** section from **opencode.json** into Kilo’s own `kilo.jsonc`, or enter the local command in Settings → MCP. |
+| Hermes Agent | `hermes plugins install cloudgpu-app/hermes-cloudgpu --enable` installs the [CloudGPU model provider](https://github.com/cloudgpu-app/hermes-cloudgpu). |
+| WorkBuddy desktop / CodeBuddy Code | In WorkBuddy’s Plugins → +, add `https://github.com/cloudgpu-app/cloudgpu-mcp` as a marketplace and select CloudGPU. In CodeBuddy Code, run `/plugin marketplace add cloudgpu-app/cloudgpu-mcp`, then `/plugin install cloudgpu@cloudgpu`. |
+| WorkBuddy public Connector market | **cloudgpu-workbuddy.zip** is the publisher connector package for marketplace review. Desktop installation from the public marketplace requires a published connector. On clients offering custom HTTP MCP with OAuth, enter `https://cloudgpu.app/mcp` and sign in. |
 
 For configuration files, copy only the CloudGPU entry into the corresponding section of your existing settings. Local npx launchers need Node.js and npm. The CLI commands above use a POSIX shell. For Windows stdio clients the archive includes a cmd.exe launcher. Client policy and client version can affect local extensions and OAuth.
 

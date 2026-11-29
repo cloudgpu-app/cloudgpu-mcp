@@ -1,0 +1,15 @@
+{
+  "name": "cloudgpu",
+  "owner": {
+    "name": "CloudGPU",
+    "email": "support@cloudgpu.app"
+  },
+  "plugins": [
+    {
+      "name": "cloudgpu",
+      "source": "./integrations/codebuddy",
+      "description": "Check current GPU offers and estimate the cost of a job before provisioning.",
+      "version": "1.0.0"
+    }
+  ]
+}
