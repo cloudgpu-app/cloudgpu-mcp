@@ -192,6 +192,8 @@ The same guidance is available as two [Agent Skills](https://agentskills.io):
   npx skills add cloudgpu-app/cloudgpu-mcp
   ```
 
+<a id="antigravity"></a>
+
 ## Google Antigravity
 
 Install the plugin from its public Git repository and inspect the installed components:
