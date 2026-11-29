@@ -128,6 +128,20 @@ This first check works without a CloudGPU account and incurs no CloudGPU charges
 use the browser approval flow and review the quote before allocating resources.
 [CloudGPU setup guide](https://cloudgpu.app/docs/mcp?utm_source=gemini_cli&utm_medium=referral&utm_campaign=agent_connect&utm_content=install_guide)
 
+## Install in the ChatGPT desktop app with Codex
+
+**Connect the hosted server.** In **Plugins → Personal → + → Add custom MCP server**, enter **CloudGPU**, set the server URL to `https://cloudgpu.app/mcp` and choose OAuth. Select **Create as a plugin**, install it and follow the authorization prompt. Workspace settings determine whether you can add a custom server and use it in a cloud conversation. [OpenAI's custom MCP setup](https://developers.openai.com/plugins/quickstart)
+
+**Install the local desktop plugin.** In Codex, choose **Add plugin marketplace** and paste the repository URL:
+
+```text
+https://github.com/cloudgpu-app/cloudgpu-mcp
+```
+
+Open **Plugins**, choose the **CloudGPU** marketplace, and install **CloudGPU**. Workspace admins can also use **Admin Console → Plugins → Add → Import marketplace**, use the same URL and leave **Path** empty. If your Plugins menu offers **Upload plugin**, you can upload the [desktop plugin ZIP](https://github.com/cloudgpu-app/cloudgpu-mcp/releases/download/agent-desktop-2026.11.29/cloudgpu-desktop-plugin.zip). [OpenAI's desktop marketplace example](https://github.com/openai/community-plugins#add-it-to-codex) · [Workspace import instructions](https://help.openai.com/en/articles/20001504-importing-and-syncing-plugin-marketplaces-from-github)
+
+Start a **new local Codex conversation**. The local plugin uses Node.js and `npx` on your computer. Try “Use CloudGPU's `get_agent_readiness` to show what is available; do not start a job.” No CloudGPU key is needed for this check. To access your account, use `connect_account`, approve the requested limits in your browser, and use `finish_connect`. Cloud-hosted tasks need their own remote connection. The public OpenAI directory has a separate review process.
+
 ## Codex MCP
 
 Add the local stdio server without putting a key in your command history:
@@ -162,7 +176,7 @@ The same guidance is available as two [Agent Skills](https://agentskills.io):
   /plugin install cloudgpu@cloudgpu
   ```
 
-- **Codex plugin:** the same repository is an Agent Plugins package (`plugin.json`, `mcp.json`, and `skills/`). Codex shows it as CloudGPU. The server reads `CLOUDGPU_API_KEY` from the environment.
+- **Codex plugin:** install the [CloudGPU desktop plugin](#install-in-the-chatgpt-desktop-app-with-codex) or add this marketplace from the CLI.
 
   ```
   codex plugin marketplace add cloudgpu-app/cloudgpu-mcp
