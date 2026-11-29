@@ -1,0 +1,16 @@
+{
+  "name": "cloudgpu",
+  "displayName": "CloudGPU",
+  "description": "Compare GPU offers and minimum charges, then run a job with an approved budget.",
+  "version": "1.0.0",
+  "author": {
+    "name": "CloudGPU"
+  },
+  "license": "MIT",
+  "keywords": [
+    "gpu",
+    "cloud",
+    "mcp"
+  ],
+  "mcpServers": "./mcp.json"
+}

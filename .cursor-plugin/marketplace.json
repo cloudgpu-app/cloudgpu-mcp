@@ -1,0 +1,13 @@
+{
+  "name": "cloudgpu",
+  "owner": {
+    "name": "CloudGPU"
+  },
+  "plugins": [
+    {
+      "name": "cloudgpu",
+      "source": "./integrations/cursor",
+      "description": "Compare GPU offers and minimum charges, then run a job with an approved budget."
+    }
+  ]
+}
