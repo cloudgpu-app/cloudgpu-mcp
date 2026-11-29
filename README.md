@@ -105,12 +105,13 @@ To check the install, ask your agent: "List the GPUs available, then estimate th
 With Node.js and Gemini CLI installed, run:
 
 ```bash
-gemini extensions install https://github.com/cloudgpu-app/cloudgpu-mcp --ref=main
+git clone --depth 1 https://github.com/cloudgpu-app/cloudgpu-mcp cloudgpu-gemini
+gemini extensions install ./cloudgpu-gemini
 gemini extensions list
 ```
 
 The extension includes the CloudGPU MCP server and the GPU and model API skills.
-The `main` ref selects the extension from Git; this repository also publishes Python SDK releases.
+Installing from the checkout selects the extension on the default branch. This repository also publishes Python SDK releases.
 Restart Gemini CLI and ask: **“Use CloudGPU's `get_agent_readiness` to show which GPU tasks it supports.”**
 This first check works without a CloudGPU account and incurs no CloudGPU charges. To rent a GPU later,
 use the browser approval flow and review the quote before allocating resources.
