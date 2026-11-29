@@ -142,6 +142,8 @@ Open **Plugins**, choose the **CloudGPU** marketplace, and install **CloudGPU**.
 
 Start a **new local Codex conversation**. The local plugin uses Node.js and `npx` on your computer. Try “Use CloudGPU's `get_agent_readiness` to show what is available; do not start a job.” No CloudGPU key is needed for this check. To access your account, use `connect_account`, approve the requested limits in your browser, and use `finish_connect`. Cloud-hosted tasks need their own remote connection. The public OpenAI directory has a separate review process.
 
+On a slow network or behind a company proxy, the first npm download may exceed the desktop startup timeout. Once the dependencies are cached, open a fresh local conversation and retry. The hosted MCP setup above works without Node.js.
+
 ## Codex MCP
 
 Add the local stdio server without putting a key in your command history:
