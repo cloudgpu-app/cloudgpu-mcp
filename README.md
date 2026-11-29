@@ -100,6 +100,16 @@ extensions:
 
 To check the install, ask your agent: "List the GPUs available, then estimate the cost for a 24 GB GPU for one hour. Do not create anything." You should see `list_gpus` and `estimate_cost` calls and a quote, and nothing is rented.
 
+## Kiro IDE
+
+[![Add CloudGPU to Kiro](https://kiro.dev/images/add-to-kiro.svg)](https://kiro.dev/launch/mcp/add?name=cloudgpu&config=%7B%22url%22%3A%22https%3A%2F%2Fcloudgpu.app%2Fmcp%22%2C%22oauthScopes%22%3A%5B%22mcp%3Aread%22%2C%22mcp%3Awrite%22%5D%2C%22autoApprove%22%3A%5B%5D%7D)
+
+Open the link on the computer running Kiro. Review the server URL (`https://cloudgpu.app/mcp`), confirm the installation and sign in to CloudGPU in your browser. The configuration requests CloudGPU’s read and write scopes and leaves tool auto-approval empty. For read-only access, keep only `mcp:read` in `oauthScopes` before connecting.
+
+To check the connection without spending, ask Kiro “Use only CloudGPU’s `list_gpus` tool to show the available GPUs.” This reads the catalog. Starting a paid workload requires a separate billing approval.
+
+[Privacy policy](https://cloudgpu.app/en/privacy) · [CloudGPU support](mailto:support@cloudgpu.app)
+
 ## Gemini CLI extension
 
 With Node.js and Gemini CLI installed, run:
