@@ -1,0 +1,81 @@
+name: Publish reviewed desktop bundle to GitHub
+on:
+  workflow_dispatch:
+    inputs:
+      reviewed_sha:
+        description: Reviewed main commit containing the desktop, Gemini and Kiro integrations
+        required: true
+      zip_sha256:
+        description: SHA-256 of the reviewed uncompressed git-archive ZIP
+        required: true
+
+permissions:
+  contents: read
+concurrency:
+  group: desktop-github-release-20261129
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main' && github.repository == 'cloudgpu-app/cloudgpu-mcp'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    env:
+      REVIEWED_SHA: ${{ inputs.reviewed_sha }}
+      ZIP_SHA256: ${{ inputs.zip_sha256 }}
+      RELEASE_TAG: agent-desktop-2026.11.29
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Build and verify the reviewed plugin archive
+        run: |
+          set -euo pipefail
+          [[ "$REVIEWED_SHA" =~ ^[0-9a-f]{40}$ && "$ZIP_SHA256" =~ ^[0-9a-f]{64}$ ]]
+          git merge-base --is-ancestor "$REVIEWED_SHA" HEAD
+          git cat-file -e "$REVIEWED_SHA:gemini-extension.json"
+          git cat-file -e "$REVIEWED_SHA:.agents/plugins/marketplace.json"
+          mkdir -p dist
+          git archive -0 --format=zip --output=dist/cloudgpu-desktop-plugin.zip "$REVIEWED_SHA" -- \
+            plugin.json mcp.json .codex-plugin/plugin.json LICENSE assets/icon.svg assets/logo-400.png \
+            skills/cloudgpu/SKILL.md skills/cloudgpu-model-api/SKILL.md rules/cloudgpu.md
+          cd dist
+          printf '%s  %s\n' "$ZIP_SHA256" cloudgpu-desktop-plugin.zip > cloudgpu-desktop-plugin.zip.sha256
+          sha256sum -c cloudgpu-desktop-plugin.zip.sha256
+          unzip -tq cloudgpu-desktop-plugin.zip
+      - name: Preserve the reviewed Python release assets
+        working-directory: dist
+        run: |
+          set -euo pipefail
+          gh release download python-v0.1.0 --repo "$GITHUB_REPOSITORY" --dir .
+          printf '%s  %s\n' a50b73eff0c9d0a2fbcde4f6bce04e6958304a5ce10da62609576777390a06f4 SHA256SUMS | sha256sum -c -
+          sha256sum -c SHA256SUMS
+      - name: Publish the verified files together
+        run: |
+          set -euo pipefail
+          latest="$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name)"
+          if [[ "$latest" == "$RELEASE_TAG" ]]; then
+            test "$(git rev-parse "$RELEASE_TAG^{commit}")" = "$REVIEWED_SHA"
+            test "$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/$RELEASE_TAG" --jq '.assets[] | select(.name == "cloudgpu-desktop-plugin.zip") | .digest')" = "sha256:$ZIP_SHA256"
+            exit 0
+          fi
+          test "$latest" = python-v0.1.0
+          if git rev-parse --verify --quiet "refs/tags/$RELEASE_TAG" >/dev/null; then
+            test "$(git rev-parse "$RELEASE_TAG^{commit}")" = "$REVIEWED_SHA"
+          fi
+          cat > "$RUNNER_TEMP/desktop-release.md" <<NOTES
+          Install on Codex desktop using **Add plugin marketplace** with https://github.com/cloudgpu-app/cloudgpu-mcp, or import the attached portable plugin ZIP on surfaces that support personal plugin uploads. Start a new local conversation. Local stdio needs Node.js and npx. For a supported cloud conversation, connect https://cloudgpu.app/mcp with OAuth. See the [desktop guide](https://github.com/cloudgpu-app/cloudgpu-mcp/blob/$REVIEWED_SHA/README.md#install-in-the-chatgpt-desktop-app-with-codex).
+
+          Gemini CLI's extension version is 1.0.0. Its public GitHub install command is \`gemini extensions install https://github.com/cloudgpu-app/cloudgpu-mcp\`. Kiro and Antigravity setup are documented in the repository.
+
+          Reviewed source: $REVIEWED_SHA. Desktop archive SHA-256: $ZIP_SHA256. CloudGPU MCP 0.16.9 is already published on npm. The Python SDK 0.1.0 wheel, source distribution and SHA256SUMS are byte-for-byte copies of the [original Python release](https://github.com/cloudgpu-app/cloudgpu-mcp/releases/tag/python-v0.1.0). This GitHub distribution preserves the original Python download URLs and does not create an npm or PyPI release.
+          NOTES
+          gh release create "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --target "$REVIEWED_SHA" \
+            --title 'CloudGPU desktop plugins · 2026-11-29' --latest --notes-file "$RUNNER_TEMP/desktop-release.md" \
+            dist/cloudgpu-desktop-plugin.zip dist/cloudgpu-desktop-plugin.zip.sha256 \
+            dist/cloudgpu-0.1.0-py3-none-any.whl dist/cloudgpu-0.1.0.tar.gz dist/SHA256SUMS
