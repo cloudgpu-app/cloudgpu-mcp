@@ -1,5 +1,7 @@
 # CloudGPU MCP
 
+[Download CloudGPU for your desktop agent or CLI](integrations/downloads/README.md)
+
 [CloudGPU](https://cloudgpu.app) MCP server: let an AI agent compare GPU compute costs, approve source-specific billing, run a job, bring the results back and shut the GPU down. The same API key and balance also cover CloudGPU's OpenAI-compatible model API, so an agent can call a hosted model without renting anything.
 
 > "Fine-tune a 7B base model with LoRA on data/train.jsonl and put the adapter in ./outputs."

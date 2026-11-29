@@ -1,0 +1,35 @@
+name: Publish downloadable agent client integrations
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main' && github.repository == 'cloudgpu-app/cloudgpu-mcp'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Package and smoke-test the pinned public runtime
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          npm pack cloudgpu-mcp@0.16.9 --silent
+          tar -xzf cloudgpu-mcp-0.16.9.tgz
+          cp "$GITHUB_WORKSPACE/package-lock.json" package/
+          (cd package && npm ci --omit=dev --ignore-scripts --no-audit --no-fund)
+          python3 "$GITHUB_WORKSPACE/scripts/build-client-downloads.py" package dist
+          cd dist
+          sha256sum -c SHA256SUMS
+          unzip -q cloudgpu-claude-desktop.mcpb -d "$RUNNER_TEMP/mcpb"
+          node "$GITHUB_WORKSPACE/scripts/check-desktop-download.mjs" "$RUNNER_TEMP/mcpb"
+      - name: Release client downloads
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/dist"
+          gh release create agent-client-downloads-1 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest=false --title 'CloudGPU agent client downloads' --notes "Client install instructions: https://github.com/$GITHUB_REPOSITORY/blob/$GITHUB_SHA/integrations/downloads/README.md" cloudgpu-claude-desktop.mcpb cloudgpu-workbuddy.zip cloudgpu-agent-configs.zip SHA256SUMS

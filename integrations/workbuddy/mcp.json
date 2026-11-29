@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "cloudgpu": {
+      "type": "streamableHttp",
+      "url": "https://cloudgpu.app/mcp"
+    }
+  }
+}
