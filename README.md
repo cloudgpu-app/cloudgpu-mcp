@@ -110,6 +110,23 @@ To check the connection without spending, ask Kiro “Use only CloudGPU’s `lis
 
 [Privacy policy](https://cloudgpu.app/en/privacy) · [CloudGPU support](mailto:support@cloudgpu.app)
 
+## Gemini CLI extension
+
+With Node.js and Gemini CLI installed, run:
+
+```bash
+git clone --depth 1 https://github.com/cloudgpu-app/cloudgpu-mcp cloudgpu-gemini
+gemini extensions install ./cloudgpu-gemini
+gemini extensions list
+```
+
+The extension includes the CloudGPU MCP server and the GPU and model API skills.
+Installing from the checkout selects the extension on the default branch. This repository also publishes Python SDK releases.
+Restart Gemini CLI and ask: **“Use CloudGPU's `get_agent_readiness` to show which GPU tasks it supports.”**
+This first check works without a CloudGPU account and incurs no CloudGPU charges. To rent a GPU later,
+use the browser approval flow and review the quote before allocating resources.
+[CloudGPU setup guide](https://cloudgpu.app/docs/mcp?utm_source=gemini_cli&utm_medium=referral&utm_campaign=agent_connect&utm_content=install_guide)
+
 ## Codex MCP
 
 Add the local stdio server without putting a key in your command history:
@@ -157,6 +174,18 @@ The same guidance is available as two [Agent Skills](https://agentskills.io):
   ```
   npx skills add cloudgpu-app/cloudgpu-mcp
   ```
+
+## Google Antigravity
+
+Install the plugin from its public Git repository and inspect the installed components:
+
+```bash
+agy plugin install https://github.com/cloudgpu-app/cloudgpu-mcp
+agy plugin list --json
+```
+
+To check the connection without a CloudGPU account, ask Antigravity to call
+`get_agent_readiness`. GPU rentals require a connected account and an approved quote.
 
 ## Tools
 
