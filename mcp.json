@@ -6,7 +6,9 @@
       "command": "npx",
       "args": [
         "-y",
-        "cloudgpu-mcp@0.16.9"
+        "--package=cloudgpu-desktop-runtime@npm:cloudgpu-mcp@0.16.9",
+        "--",
+        "cloudgpu-mcp"
       ]
     }
   }

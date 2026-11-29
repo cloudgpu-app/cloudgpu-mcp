@@ -1,6 +1,6 @@
 {
   "name": "cloudgpu",
-  "version": "0.16.9",
+  "version": "0.16.10",
   "description": "Compute infrastructure for AI agents: inspect supply, review billing, run jobs and save results.",
   "author": {
     "name": "CloudGPU",
