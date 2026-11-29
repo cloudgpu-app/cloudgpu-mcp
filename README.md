@@ -18,8 +18,8 @@ claude mcp add cloudgpu -- npx -y cloudgpu-mcp
 
 For another stdio client, use `command: "npx"` and `args: ["-y", "cloudgpu-mcp"]`; omit the environment key. Ask the Agent to call `connect_account`, open its returned CloudGPU link yourself, approve the account, spending limit, GPU concurrency and expiry, then let it call `finish_connect`. Never paste your password or API key into the conversation. The client must support and configure MCP; the approval link alone does not install tools in an arbitrary assistant. Existing API-key setup remains available below.
 
-1. Create an API key at [cloudgpu.app/api](https://cloudgpu.app/api) and add a prepaid balance (card or USDT).
-2. Add the server to your client. Node.js 18 or newer is required. The key goes in the environment variable `CLOUDGPU_API_KEY`.
+1. Install Node.js 18 or newer. You can try the anonymous checks below before connecting a CloudGPU account.
+2. Add the server to your client. If you prefer an existing [CloudGPU API key](https://cloudgpu.app/api), provide it in the server’s `CLOUDGPU_API_KEY` environment variable.
 
 <details open>
 <summary><b>Claude Code</b></summary>
@@ -53,8 +53,7 @@ claude mcp add cloudgpu --env CLOUDGPU_API_KEY='<YOUR_API_KEY>' -- npx -y cloudg
   "mcpServers": {
     "cloudgpu": {
       "command": "npx",
-      "args": ["-y", "cloudgpu-mcp"],
-      "env": { "CLOUDGPU_API_KEY": "<YOUR_API_KEY>" }
+      "args": ["-y", "cloudgpu-mcp"]
     }
   }
 }
@@ -98,7 +97,9 @@ extensions:
 
 3. Optional but recommended: copy [`rules/cloudgpu.md`](rules/cloudgpu.md) into your project as `AGENTS.md`, `.cursor/rules/cloudgpu.md` or `.clinerules/cloudgpu.md`. It tells the agent to quote before renting, download before shutting down, and never leave a GPU running. The server also exposes the same text as the resource `cloudgpu://rules`.
 
-To check the install, ask your agent: "List the GPUs available, then estimate the cost for a 24 GB GPU for one hour. Do not create anything." You should see `list_gpus` and `estimate_cost` calls and a quote, and nothing is rented.
+Check the install before connecting an account. Ask “Call `get_agent_readiness`, then call `list_regional_offers` with a limit of 2. Summarize the current observations.” Both calls work without a key. The readiness response reports `read_only: true`; an empty offers list is a valid result.
+
+For a rental quote, connect your account first. Then ask “Use `list_gpus` to find an available GPU with 24 GB of VRAM, then use `estimate_cost` to quote one hour. Stop after the quote.” These two tools require authorization.
 
 ## Codex MCP
 
