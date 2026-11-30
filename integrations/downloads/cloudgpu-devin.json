@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "cloudgpu": {
+      "url": "https://cloudgpu.app/mcp"
+    }
+  }
+}
