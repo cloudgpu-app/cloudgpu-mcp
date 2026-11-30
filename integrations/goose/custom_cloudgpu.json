@@ -1,0 +1,14 @@
+{
+  "name": "custom_cloudgpu",
+  "engine": "openai",
+  "display_name": "CloudGPU",
+  "description": "CloudGPU hosted models through the OpenAI-compatible API",
+  "api_key_env": "CLOUDGPU_API_KEY",
+  "base_url": "https://cloudgpu.app/v1/chat/completions",
+  "models": [
+    { "name": "deepseek-v4-pro", "context_limit": 131072 },
+    { "name": "kimi-k2.7-code", "context_limit": 262144 }
+  ],
+  "supports_streaming": true,
+  "requires_auth": true
+}

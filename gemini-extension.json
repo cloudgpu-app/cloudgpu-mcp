@@ -1,11 +1,16 @@
 {
   "name": "cloudgpu",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Check GPU availability, compare costs and run GPU jobs with an approved budget.",
   "mcpServers": {
     "cloudgpu": {
       "command": "npx",
-      "args": ["-y", "cloudgpu-mcp@0.16.9"]
+      "args": [
+        "-y",
+        "--package=cloudgpu-desktop-runtime@npm:cloudgpu-mcp@0.16.9",
+        "--",
+        "cloudgpu-mcp"
+      ]
     }
   }
 }
