@@ -4,11 +4,12 @@
 
 | Client | Install |
 | --- | --- |
-| Claude Desktop on macOS and Windows | Download **cloudgpu-claude-desktop.mcpb**, open it with Claude Desktop and review the install dialog. The bundle includes the MCP server and its JavaScript dependencies. Desktop extension policy may require admin approval. |
+| Claude Desktop on macOS and Windows | Download [cloudgpu-claude-desktop.mcpb](https://github.com/cloudgpu-app/cloudgpu-mcp/releases/download/agent-client-downloads-1/cloudgpu-claude-desktop.mcpb), open it with Claude Desktop and review the install dialog. The bundle includes the MCP server and its JavaScript dependencies. Desktop extension policy may require admin approval. |
 | Codex desktop | Import the [desktop plugin ZIP](https://github.com/cloudgpu-app/cloudgpu-mcp/releases/download/agent-desktop-2026.11.29/cloudgpu-desktop-plugin.zip) on clients offering plugin uploads, or add the marketplace URL `https://github.com/cloudgpu-app/cloudgpu-mcp` in Plugins. |
 | Codex CLI | `codex mcp add cloudgpu -- npx -y cloudgpu-mcp@0.16.9` |
 | Claude Code | `claude mcp add cloudgpu -- npx -y cloudgpu-mcp@0.16.9` |
-| Cursor desktop / Cursor CLI, Cline, Windsurf, Qoder IDE | In **cloudgpu-agent-configs.zip**, use your OS folder's **stdio.json** in the client's MCP settings. |
+| Cursor desktop | [Open the CloudGPU installer in Cursor](https://cursor.com/install-mcp?name=CloudGPU&config=eyJ1cmwiOiJodHRwczovL2Nsb3VkZ3B1LmFwcC9tY3AifQ%3D%3D). Review the server URL `https://cloudgpu.app/mcp` and approve account access in your browser. For local tools, use the stdio configuration below. |
+| Cursor desktop / CLI (local), Cline, Windsurf, Qoder IDE | In [cloudgpu-agent-configs.zip](https://github.com/cloudgpu-app/cloudgpu-mcp/releases/download/agent-client-downloads-1/cloudgpu-agent-configs.zip), use your OS folder's **stdio.json** in the client's MCP settings. |
 | GitHub Copilot in VS Code | Merge **vscode.json** into the project's `.vscode/mcp.json`. |
 | GitHub Copilot CLI | Merge **copilot-cli.json** into `~/.copilot/mcp-config.json`. Review tool permissions in the client. |
 | OpenCode desktop / CLI | Merge **opencode.json** into the OpenCode configuration. |
