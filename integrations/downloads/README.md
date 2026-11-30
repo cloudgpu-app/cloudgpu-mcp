@@ -21,6 +21,7 @@
 | Gemini CLI | Clone the [public extension](https://github.com/cloudgpu-app/cloudgpu-mcp) with `git clone --depth 1 https://github.com/cloudgpu-app/cloudgpu-mcp cloudgpu-gemini`, then run `gemini extensions install ./cloudgpu-gemini`. Review the permissions prompt. |
 | Antigravity | `agy plugin install https://github.com/cloudgpu-app/cloudgpu-mcp` |
 | Kiro IDE / CLI | [Add to Kiro IDE](https://github.com/cloudgpu-app/cloudgpu-mcp#kiro-ide). CLI: `kiro-cli mcp add --name cloudgpu --command npx --args '["-y","cloudgpu-mcp@0.16.9"]'`. |
+| Qoder desktop | [Download the Qoder plugin ZIP](https://github.com/cloudgpu-app/cloudgpu-mcp/releases/download/agent-client-downloads-1/cloudgpu-qoder.zip). Open **Extensions → Plugins → Add Plugins → Import Plugin** and select the ZIP. The MCP server and its dependencies are included. Requires a Qoder client with a bundled Node.js runtime of version 18.3 or later. |
 | Qoder CLI | `qoder mcp add cloudgpu -- npx -y cloudgpu-mcp@0.16.9` |
 | Kilo Code CLI / IDE | In **cloudgpu-agent-configs.zip**, merge the **mcp** section from **opencode.json** into Kilo’s own `kilo.jsonc`, or enter the local command in Settings → MCP. |
 | Hermes Agent | `hermes plugins install cloudgpu-app/hermes-cloudgpu --enable` installs the [CloudGPU model provider](https://github.com/cloudgpu-app/hermes-cloudgpu). |
