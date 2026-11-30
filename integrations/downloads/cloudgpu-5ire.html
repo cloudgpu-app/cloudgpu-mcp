@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Install CloudGPU in 5ire</title>
+<style>
+  :root { color-scheme: light dark; font: 100%/1.6 system-ui, sans-serif; }
+  body { max-width: 36rem; margin: 12vh auto; padding: 0 1.25rem; }
+  nav { display: flex; flex-wrap: wrap; gap: .65rem; margin: 1.6rem 0; }
+  nav a { padding: .5rem .95rem; border-radius: .6rem; border: 1px solid currentColor; }
+  code { overflow-wrap: anywhere; }
+</style>
+<main>
+<h1>Install CloudGPU in 5ire</h1>
+<p>Open this file on a computer with 5ire Desktop, Node.js 18 or later, and npm. Select your operating system and confirm the command in 5ire.</p>
+<nav aria-label="Open the installer in 5ire">
+<a href="app.5ire://install-server#eyJuYW1lIjoiQ2xvdWRHUFUiLCJrZXkiOiJDbG91ZEdQVSIsImNvbW1hbmQiOiJucHgiLCJhcmdzIjpbIi15IiwiY2xvdWRncHUtbWNwQDAuMTYuOSJdfQ==">Open 5ire on macOS or Linux</a>
+<a href="app.5ire://install-server#eyJuYW1lIjoiQ2xvdWRHUFUiLCJrZXkiOiJDbG91ZEdQVSIsImNvbW1hbmQiOiJjbWQuZXhlIiwiYXJncyI6WyIvZCIsIi9zIiwiL2MiLCJucHgiLCIteSIsImNsb3VkZ3B1LW1jcEAwLjE2LjkiXX0=">Open 5ire on Windows</a>
+</nav>
+<p>5ire will launch <code>npx -y cloudgpu-mcp@0.16.9</code>. Ask it to call <code>get_agent_readiness</code> to check the connection for free. A GPU rental requires a connected CloudGPU account and an approved quote.</p>
+<p><a href="https://cloudgpu.app/docs/mcp?utm_source=5ire&amp;utm_medium=desktop_install">CloudGPU MCP documentation</a></p>
+</main>
+</html>
