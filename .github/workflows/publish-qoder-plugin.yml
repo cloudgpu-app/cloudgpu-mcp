@@ -1,0 +1,63 @@
+name: Build and publish the Qoder desktop plugin
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - scripts/build-qoder-download.py
+      - .github/workflows/publish-qoder-plugin.yml
+  push:
+    branches: [main]
+    paths:
+      - scripts/build-qoder-download.py
+      - .github/workflows/publish-qoder-plugin.yml
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Build from the pinned CloudGPU runtime and test the declared entry point
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 2 https://github.com/cloudgpu-app/cloudgpu-mcp/releases/download/agent-client-downloads-1/cloudgpu-claude-desktop.mcpb -o runtime.mcpb
+          python3 "$GITHUB_WORKSPACE/scripts/build-qoder-download.py" runtime.mcpb cloudgpu-qoder.zip
+          unzip -q cloudgpu-qoder.zip -d qoder
+          node "$GITHUB_WORKSPACE/scripts/check-desktop-download.mjs" qoder --qoder
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: github.event_name != 'pull_request'
+        with:
+          name: qoder-download
+          path: ${{ runner.temp }}/cloudgpu-qoder.zip
+          retention-days: 1
+
+  publish:
+    needs: package
+    if: github.repository == 'cloudgpu-app/cloudgpu-mcp' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: qoder-download
+      - name: Add Qoder to the existing release and verify the public bytes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=agent-client-downloads-1
+          assets=$(gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json assets)
+          if ! jq -e '.assets | any(.name == "cloudgpu-qoder.zip")' <<< "$assets" > /dev/null; then
+            gh release upload "$tag" cloudgpu-qoder.zip --repo "$GITHUB_REPOSITORY"
+          fi
+          curl -fsSL --retry 3 --retry-all-errors "https://github.com/$GITHUB_REPOSITORY/releases/download/$tag/cloudgpu-qoder.zip" -o public.zip
+          cmp cloudgpu-qoder.zip public.zip
+          sha256sum public.zip
