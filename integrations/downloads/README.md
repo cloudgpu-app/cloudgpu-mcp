@@ -14,6 +14,8 @@
 | GitHub Copilot CLI | Merge **copilot-cli.json** into `~/.copilot/mcp-config.json`. Review tool permissions in the client. |
 | OpenCode desktop / CLI | Merge **opencode.json** into the OpenCode configuration. |
 | goose desktop / CLI | [Open the goose desktop installer](https://goose-docs.ai/extension?cmd=npx&arg=-y&arg=cloudgpu-mcp%400.16.9&id=cloudgpu&name=CloudGPU&description=Compare%20GPU%20offers). For manual configuration, merge the **cloudgpu** entry in **goose.yaml** into your goose extensions. The JSON syntax in this file is valid YAML. To use the hosted model API, [install the goose provider](../goose/README.md). |
+| 5ire desktop | [Download the 5ire installer](https://github.com/cloudgpu-app/cloudgpu-mcp/raw/refs/heads/main/integrations/downloads/cloudgpu-5ire.html), open the saved HTML locally, select your OS and confirm in 5ire. |
+| Continue IDE / CLI | [Download the Continue block](https://github.com/cloudgpu-app/cloudgpu-mcp/raw/refs/heads/main/integrations/downloads/cloudgpu-continue.yaml) to `.continue/mcpServers/cloudgpu.yaml` in your project. The block connects to CloudGPU over Streamable HTTP. |
 | Zed | Merge **zed.json** into your settings. |
 | Gemini CLI | Clone the [public extension](https://github.com/cloudgpu-app/cloudgpu-mcp) with `git clone --depth 1 https://github.com/cloudgpu-app/cloudgpu-mcp cloudgpu-gemini`, then run `gemini extensions install ./cloudgpu-gemini`. Review the permissions prompt. |
 | Antigravity | `agy plugin install https://github.com/cloudgpu-app/cloudgpu-mcp` |
