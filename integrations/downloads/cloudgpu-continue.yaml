@@ -1,0 +1,7 @@
+name: CloudGPU
+version: 1.0.0
+schema: v1
+mcpServers:
+  - name: CloudGPU
+    type: streamable-http
+    url: https://cloudgpu.app/mcp
