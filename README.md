@@ -12,6 +12,8 @@ It is a local (stdio) MCP server. It works with any MCP client that can start on
 
 ## Install
 
+With GitHub Copilot, [install CloudGPU in VS Code](https://insiders.vscode.dev/redirect/mcp/install?name=cloudgpu&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fcloudgpu.app%2Fmcp%22%7D) or [VS Code Insiders](https://insiders.vscode.dev/redirect/mcp/install?name=cloudgpu&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fcloudgpu.app%2Fmcp%22%7D&quality=insiders). Review the server URL in the editor, confirm the installation and sign in to CloudGPU when prompted.
+
 [Open the ComfyUI deployment template](https://cloudgpu.app/deploy?template=comfyui&utm_source=github&utm_medium=referral&utm_campaign=mcp_templates&utm_content=readme) to compare available GPUs and check the billing period before starting an instance.
 
 For the browser-approval flow, add this local MCP server **without** an API key first:
