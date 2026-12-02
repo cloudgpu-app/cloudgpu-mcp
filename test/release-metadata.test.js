@@ -10,3 +10,20 @@ test('Docker installs the exact package version declared for this release',()=>{
  assert.deepEqual(installs,[`${p.name}@${p.version}`],
   'Keep the Docker npm pin in sync with package.json when releasing');
 });
+
+test('the npm README preserves GitHub campaigns and attributes the package links to npm', async () => {
+  const {npmReadme} = await import('../scripts/npm-readme.mjs');
+  const github = fs.readFileSync('README.md', 'utf8');
+  const npm = npmReadme(github);
+  const targets = readme => [...readme.matchAll(/\]\((https:\/\/cloudgpu\.app\/[^)]+)\)/g)].map(match => new URL(match[1]));
+  const originals = targets(github);
+  assert.ok(originals.some(url => url.searchParams.get('utm_source') === 'github'));
+  const expected = originals.map(url => {
+    if (url.searchParams.get('utm_source') === 'github' && url.searchParams.get('utm_medium') === 'referral') {
+      url.searchParams.set('utm_source', 'npm');
+    }
+    return url.href;
+  });
+  assert.deepEqual(targets(npm).map(url => url.href), expected);
+  assert.equal(npmReadme(npm), npm);
+});
