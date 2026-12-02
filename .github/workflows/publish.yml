@@ -42,6 +42,10 @@ jobs:
           else
             echo "published=false" >> "$GITHUB_OUTPUT"
           fi
+      - name: Prepare npm referral links in the package README
+        if: steps.npmcheck.outputs.published != 'true'
+        run: node scripts/npm-readme.mjs
+
       - name: Publish to npm
         if: steps.npmcheck.outputs.published != 'true'
         run: npm publish --access public --provenance

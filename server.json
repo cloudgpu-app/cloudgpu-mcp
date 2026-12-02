@@ -1,20 +1,20 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.cloudgpu-app/cloudgpu-mcp",
-  "description": "Agent GPU compute scheduling: compare billing, approve budgets, run tasks and persist results.",
-  "title": "CloudGPU MCP",
+  "description": "Public GPU quotes with per-minute or started-hour billing. Run jobs with an owner-approved budget.",
+  "title": "CloudGPU: GPU Rental for Agents",
   "websiteUrl": "https://cloudgpu.app/docs/mcp",
   "repository": {
     "url": "https://github.com/cloudgpu-app/cloudgpu-mcp",
     "source": "github"
   },
-  "version": "0.16.9",
+  "version": "0.16.10",
   "packages": [
     {
       "registryType": "npm",
       "registryBaseUrl": "https://registry.npmjs.org",
       "identifier": "cloudgpu-mcp",
-      "version": "0.16.9",
+      "version": "0.16.10",
       "runtimeHint": "npx",
       "transport": {
         "type": "stdio"
@@ -33,6 +33,15 @@
     {
       "type": "streamable-http",
       "url": "https://cloudgpu.app/mcp"
+    }
+  ],
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/cloudgpu-app/cloudgpu-mcp/e54d7429181472454af89f2713a28588c9573473/assets/logo-400.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "400x400"
+      ]
     }
   ]
 }

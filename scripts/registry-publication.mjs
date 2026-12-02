@@ -4,7 +4,8 @@ import {pathToFileURL} from 'node:url';
 const origin='https://registry.modelcontextprotocol.io/v0.1/servers/';
 function project(server){
   return {
-    name:server?.name,version:server?.version,description:server?.description,
+    name:server?.name,version:server?.version,title:server?.title,description:server?.description,
+    icons:(server?.icons || []).map(({src,mimeType,sizes,theme})=>({src,mimeType,sizes,theme})),
     repository:server?.repository?.url,website:server?.websiteUrl,
     packages:(server?.packages||[]).map(p=>({registry:p.registryType,base:p.registryBaseUrl,identifier:p.identifier,version:p.version,runtime:p.runtimeHint,transport:p.transport?.type,env:(p.environmentVariables||[]).map(e=>({name:e.name,secret:!!e.isSecret,required:!!e.isRequired})).sort((a,b)=>a.name.localeCompare(b.name))})),
     remotes:(server?.remotes||[]).map(r=>({type:r.type,url:r.url})),

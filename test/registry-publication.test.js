@@ -16,3 +16,14 @@ test('different immutable content and stale latest alias fail closed',async()=>{
  await assert.rejects(registryPublication(manifest,{fetchImpl:async()=>response({...manifest,description:'different'})}));
  let calls=0;await assert.rejects(registryPublication(manifest,{fetchImpl:async()=>response(++calls===1?manifest:{...manifest,version:'0.13.1'})}));
 });
+
+test('publication verifies the directory title and icon for this server', () => {
+  for (const difference of [
+    {title: 'Old title'},
+    {icons: []},
+    {icons: [{...manifest.icons[0], sizes: ['48x48']}]},
+    {icons: [{...manifest.icons[0], src: 'https://example.com/other.png'}]},
+  ]) {
+    assert.equal(publicationMatches(manifest, {...manifest, ...difference}), false);
+  }
+});
