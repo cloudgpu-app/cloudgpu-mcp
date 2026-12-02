@@ -105,6 +105,8 @@ Check the install before connecting an account. Ask “Call `get_agent_readiness
 
 For a rental quote, connect your account first. Then ask “Use `list_gpus` to find an available GPU with 24 GB of VRAM, then use `estimate_cost` to quote one hour. Stop after the quote.” These two tools require authorization.
 
+For a 7B LoRA fine-tune, try this after connecting your account. “Check North America with `list_rental_regions`. If enabled, use `estimate_cost` to quote one L40 for one hour with `continent=north_america`. Show the estimated total, minimum charge and billing increment, then stop. If unavailable, tell me.” [Check a single L40 in North America in the GPU selector](https://cloudgpu.app/deploy?raw=1&gpu=L40&count=1&continent=north_america&utm_source=github&utm_medium=referral&utm_campaign=mcp_rental_quotes&utm_content=readme_q13).
+
 ## Kiro IDE
 
 [![Add CloudGPU to Kiro](https://kiro.dev/images/add-to-kiro.svg)](https://kiro.dev/launch/mcp/add?name=cloudgpu&config=%7B%22url%22%3A%22https%3A%2F%2Fcloudgpu.app%2Fmcp%22%2C%22oauthScopes%22%3A%5B%22mcp%3Aread%22%2C%22mcp%3Awrite%22%5D%2C%22autoApprove%22%3A%5B%5D%7D)
