@@ -2,7 +2,7 @@
 
 [Add to Cursor](https://cursor.com/install-mcp?name=CloudGPU&config=eyJ1cmwiOiJodHRwczovL2Nsb3VkZ3B1LmFwcC9tY3AifQ%3D%3D) · [Download for Claude Desktop](https://github.com/cloudgpu-app/cloudgpu-mcp/releases/download/agent-client-downloads-1/cloudgpu-claude-desktop.mcpb) · [Install in Codex and other agents](https://github.com/cloudgpu-app/cloudgpu-mcp/blob/main/integrations/downloads/README.md)
 
-[CloudGPU](https://cloudgpu.app) is a GPU rental MCP server and CLI. Use `list_regional_offers` to compare GPUs and `quote_compute` to request a free job estimate before connecting an account. To run a GPU job, review its budget and billing terms: some offers bill by the minute, others charge for each started hour. Your agent can run the approved job and download the results. The same API key and balance also cover CloudGPU's OpenAI-compatible model API, so an agent can call a hosted model without renting anything.
+[CloudGPU](https://cloudgpu.app) is a GPU rental MCP server and CLI. In a local MCP client, use `list_regional_offers` to compare GPUs and `quote_compute` to request a free job estimate before connecting an account. To run a GPU job, review its budget and billing terms: some offers bill by the minute, others charge for each started hour. Your agent can run the approved job and download the results. The same API key and balance also cover CloudGPU's OpenAI-compatible model API, so an agent can call a hosted model without renting anything.
 
 > "Fine-tune a 7B base model with LoRA on data/train.jsonl and put the adapter in ./outputs."
 
@@ -487,7 +487,7 @@ With `persist_summary=true`, the Job draft explicitly collects only `pipeline-su
 
 ### Funded connection, storage growth and remote MCP
 
-Version 0.16.0 was verified on npm and the official Registry on 2026-11-13. Use MCP `tools/list` to see the tools available in your client. The remote endpoint at `https://cloudgpu.app/mcp` uses Streamable HTTP and OAuth authorization code with S256 PKCE. Local filesystem and SSH tools require the stdio server. Public discovery needs no login; account and paid operations require scoped owner authorization. Always check live backend capabilities and actual source-specific billing.
+Version 0.16.0 was verified on npm and the official Registry on 2026-11-13. Use MCP `tools/list` to see the tools available in your client. The remote endpoint at `https://cloudgpu.app/mcp` uses Streamable HTTP and OAuth authorization code with S256 PKCE. Local filesystem and SSH tools require the stdio server. The local server can read the public catalog without a key. Sign in with OAuth to connect a client to the remote server. Paid operations also require owner approval. Always check live backend capabilities and actual source-specific billing.
 
 `connect_account` returns a direct Google link and email alternative. Pending connection state is private, origin-bound and survives restart; the server allows 30 minutes for approval. Browser payment does not approve compute. `request_top_up` creates only a short-lived owner link; `wait_for_funds` requires a real credit signal and sufficient live balance. Neither creates a Job.
 
