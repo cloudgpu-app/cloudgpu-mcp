@@ -7,7 +7,7 @@
     {
       "name": "cloudgpu",
       "source": "./integrations/cursor",
-      "description": "Compare GPU offers and minimum charges, then run a job with an approved budget."
+      "description": "Compare cloud GPU rental quotes and minimum charges, then run a job with an approved budget."
     }
   ]
 }

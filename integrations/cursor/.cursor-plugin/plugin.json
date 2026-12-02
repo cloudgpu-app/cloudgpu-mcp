@@ -1,14 +1,15 @@
 {
   "name": "cloudgpu",
   "displayName": "CloudGPU",
-  "description": "Compare GPU offers and minimum charges, then run a job with an approved budget.",
-  "version": "1.0.0",
+  "description": "Compare cloud GPU rental quotes and minimum charges, then run a job with an approved budget.",
+  "version": "1.0.1",
   "author": {
     "name": "CloudGPU"
   },
   "license": "MIT",
   "keywords": [
     "gpu",
+    "gpu-rental",
     "cloud",
     "mcp"
   ],
