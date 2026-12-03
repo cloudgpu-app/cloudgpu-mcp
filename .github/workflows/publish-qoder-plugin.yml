@@ -30,7 +30,7 @@ jobs:
           python3 "$GITHUB_WORKSPACE/scripts/build-qoder-download.py" runtime.mcpb cloudgpu-qoder.zip
           unzip -q cloudgpu-qoder.zip -d qoder
           node "$GITHUB_WORKSPACE/scripts/check-desktop-download.mjs" qoder --qoder
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: github.event_name != 'pull_request'
         with:
           name: qoder-download
