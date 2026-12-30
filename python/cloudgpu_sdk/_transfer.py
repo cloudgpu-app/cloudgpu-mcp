@@ -54,7 +54,12 @@ def _check_url(client, url):
 
 def _open(url, data=None, headers=None, method='GET'):
     request = urllib.request.Request(url, data=data, headers=headers or {}, method=method)
-    return urllib.request.build_opener(_Refuse()).open(request, timeout=300)
+    try:
+        return urllib.request.build_opener(_Refuse()).open(request, timeout=300)
+    except urllib.error.HTTPError as error:
+        # 出错的响应也占着连接和临时文件，这里就关掉；HTTPError 本身仍是 OSError
+        error.close()
+        raise
 
 
 def _signature(path):
@@ -110,7 +115,7 @@ def _send_part(client, path, file_id, number, offset, length):
         try:
             with _open(part['url'], body, {'Content-Length': str(length), 'Content-Type': 'application/octet-stream'}, 'PUT'):
                 return True
-        except (OSError, urllib.error.HTTPError):
+        except OSError:
             continue
         finally:
             body.close()
@@ -140,7 +145,7 @@ def download(client, file_id, path, sha256, overwrite, on_progress):
                 expected = int(transfer['size_bytes'])
                 try:
                     received = _receive(transfer['url'], target, received, expected, on_progress)
-                except (OSError, urllib.error.HTTPError):
+                except OSError:
                     received = target.tell()
                 if received == expected:
                     break

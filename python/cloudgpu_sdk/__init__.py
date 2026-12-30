@@ -102,7 +102,8 @@ class CloudGPU:
             with self._opener.open(request, timeout=30) as response:
                 data = response.read(MAX_RESPONSE + 1)
         except urllib.error.HTTPError as error:
-            raise self._rejected(error) from None
+            with error:
+                raise self._rejected(error) from None
         except OSError:
             raise CloudGPUError('network_error_reconcile_before_retry') from None
         if len(data) > MAX_RESPONSE:
