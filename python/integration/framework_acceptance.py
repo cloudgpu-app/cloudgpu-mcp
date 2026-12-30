@@ -1,8 +1,8 @@
 import asyncio,json,sys,pathlib,importlib.metadata,os
 sys.path.insert(0,str(pathlib.Path(__file__).resolve().parents[1]))
 os.environ.update(CREWAI_TELEMETRY_OPT_OUT='true',OTEL_SDK_DISABLED='true',DO_NOT_TRACK='1',OPENAI_AGENTS_DISABLE_TRACING='1')
-from cloudgpu import CloudGPU,CloudGPUError
-from cloudgpu.frameworks import langchain_tools,openai_agents_tools,crewai_tools
+from cloudgpu_sdk import CloudGPU,CloudGPUError
+from cloudgpu_sdk.frameworks import langchain_tools,openai_agents_tools,crewai_tools
 class Recording(CloudGPU):
  def __init__(self):super().__init__(api_key='synthetic-framework-no-network-key',config_dir='/dev/shm/cloudgpu-framework-no-credentials');self.calls=[]
  def _request(self,method,path,body=None,**kwargs):self.calls.append((method,path,body,kwargs));return {'read_only':True,'method':method,'path':path}

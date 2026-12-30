@@ -8,7 +8,7 @@ on:
       version:
         description: Exact Python SDK version
         required: true
-        default: '0.1.0'
+        default: '0.2.0'
 permissions:
   contents: read
 jobs:
@@ -47,7 +47,7 @@ jobs:
           python -m pip install build==1.3.0
           python -m build python --outdir dist
           cd dist
-          sha256sum cloudgpu-*.whl cloudgpu-*.tar.gz > SHA256SUMS
+          sha256sum cloudgpu_sdk-*.whl cloudgpu_sdk-*.tar.gz > SHA256SUMS
       - name: Publish immutable reviewed artifacts
         run: |
           TAG="python-v$RELEASE_VERSION"
@@ -58,7 +58,7 @@ jobs:
             python3 - <<'PY'
           import os,pathlib
           version=os.environ['RELEASE_VERSION'];source=os.environ['SOURCE_SHA']
-          pathlib.Path('/tmp/python-release-notes').write_text('Reviewed CloudGPU Python SDK '+version+' from '+source+'.\n\nInstall: python -m pip install https://github.com/cloudgpu-app/cloudgpu-mcp/releases/download/python-v'+version+'/cloudgpu-'+version+'-py3-none-any.whl\n\nVerify files against SHA256SUMS. This is a GitHub distribution, not a PyPI release. No automatic payment, GPU allocation or blind Job retry occurs. Base SDK has no runtime dependencies. Optional framework and Hermes acceptance details are in python/README.md. New Google-owner real payment remains separate.\n')
+          pathlib.Path('/tmp/python-release-notes').write_text('Reviewed CloudGPU Python SDK '+version+' from '+source+'.\n\nInstall: python -m pip install https://github.com/cloudgpu-app/cloudgpu-mcp/releases/download/python-v'+version+'/cloudgpu_sdk-'+version+'-py3-none-any.whl\n\nVerify files against SHA256SUMS. The package is cloudgpu-sdk and the import is cloudgpu_sdk; the PyPI project named cloudgpu is unrelated. No automatic payment, GPU allocation or blind Job retry occurs. Base SDK has no runtime dependencies. Optional framework and Hermes acceptance details are in python/README.md.\n')
           PY
             gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --draft --target "$SOURCE_SHA" --title "CloudGPU Python SDK $RELEASE_VERSION" --notes-file /tmp/python-release-notes dist/*
           fi
