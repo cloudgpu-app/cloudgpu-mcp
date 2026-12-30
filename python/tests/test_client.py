@@ -1,5 +1,5 @@
 import contextlib,json,pathlib,tempfile,threading,unittest,http.server,sys,time,os
-from cloudgpu import CloudGPU,CloudGPUError,private_json
+from cloudgpu_sdk import CloudGPU,CloudGPUError,private_json
 class Handler(http.server.BaseHTTPRequestHandler):
     calls=[];mode='normal'
     def log_message(self,*args):pass
@@ -52,7 +52,7 @@ class ClientTests(unittest.TestCase):
         for base in ['http://other.example','https://owner:secret@example.com','https://example.com/other','https://']:
             with self.assertRaises(CloudGPUError):CloudGPU(base_url=base)
     def test_framework_bound_submission_cannot_bypass_approval(self):
-        from cloudgpu.frameworks import tool_functions
+        from cloudgpu_sdk.frameworks import tool_functions
         tools={f.__name__:f for f in tool_functions(self.client)}
         body=json.dumps(dict(quote_id='fixture-quote',command='true',max_minutes=5,max_spend_usd=1))
         with self.assertRaises(CloudGPUError):tools['cloudgpu_run_job'](body,'stable',False)
@@ -67,7 +67,7 @@ if __name__=='__main__':unittest.main()
 
 class HermesHomeTests(unittest.TestCase):
     def test_explicit_hermes_home_receives_private_credentials(self):
-        from cloudgpu.__main__ import hermes_env
+        from cloudgpu_sdk.__main__ import hermes_env
         from unittest.mock import patch
         with tempfile.TemporaryDirectory() as directory:
             home=pathlib.Path(directory)/"isolated-hermes"
